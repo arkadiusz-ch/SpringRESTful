@@ -8,7 +8,7 @@ pipeline{
         git branch: "main", url: "https://github.com/arkadiusz-ch/SpringRESTful.git"
       }
     }
-    stege("buld"){
+    stege("build"){
       steps{
         sh "mvn compile"
       }
