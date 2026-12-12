@@ -1,7 +1,6 @@
 pipeline{
   agent any
   tools {maven "mavenV3"}
-
   stages{
     stage("checkout"){
       steps{
@@ -19,14 +18,14 @@ pipeline{
       }
     }
     stage("package"){
-        steps{
-            sh "mvn package"
-        }
+      steps{
+        sh "mvn package"
+      }
     }
     stage("deploy"){
-        steps{
-            sh "java -jar ./target/*.jar"
-        }
+      steps{
+        sh "java -jar ./target/*.jar"
+      }
     }
   }
 }
