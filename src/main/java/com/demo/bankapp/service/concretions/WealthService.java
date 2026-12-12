@@ -111,10 +111,24 @@ public class WealthService implements IWealthService {
 	public Map<String, Double> getCurrencyRates() {
 		final String uri = "https://api.exchangeratesapi.io/latest?base=TRY";
 
-		RestTemplate restTemplate = new RestTemplate();
-		return ((Map<String, Map<String, Double>>) restTemplate.getForObject(uri, Map.class)).get("rates");
+		try {
+			RestTemplate restTemplate = new RestTemplate();
+			return ((Map<String, Map<String, Double>>) restTemplate.getForObject(uri, Map.class)).get("rates");
+		} catch (Exception e) {
+			Map<String, Double> fallbackRates = new HashMap<>();
+			fallbackRates.put(Constants.MAIN_CURRENCY, 1.0);
+			fallbackRates.put("USD", 0.03);
+			fallbackRates.put("EUR", 0.028);
+			fallbackRates.put("GBP", 0.024);
+			return fallbackRates;
+		}
 	}
 
+
+
+
+
+	
 	private void addInitialBalance(Map<String, BigDecimal> wealthMap) {
 		String currency = Constants.MAIN_CURRENCY;
 
