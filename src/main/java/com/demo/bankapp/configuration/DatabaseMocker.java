@@ -17,24 +17,28 @@ class DatabaseMocker {
 	@Order(Ordered.HIGHEST_PRECEDENCE)
 	CommandLineRunner initDatabase(UserRepository repository, UserController userController) {
 		return args -> {
-			CreateUserRequest cnuRequest = new CreateUserRequest();
-			cnuRequest.setUsername("Mert");
-			cnuRequest.setPassword("mert123");
-			cnuRequest.setTcno("21412322112");
-
-			CreateUserRequest cnuRequest2 = new CreateUserRequest();
-			cnuRequest2.setUsername("Mert2");
-			cnuRequest2.setPassword("mert1234");
-			cnuRequest2.setTcno("23141232212");
-
-			CreateUserRequest cnuRequest3 = new CreateUserRequest();
-			cnuRequest3.setUsername("Mert3");
-			cnuRequest3.setPassword("mert12345");
-			cnuRequest3.setTcno("23141232213");
-
-			userController.createUser(cnuRequest);
-			userController.createUser(cnuRequest2);
-			userController.createUser(cnuRequest3);
+			try{
+				CreateUserRequest cnuRequest = new CreateUserRequest();
+				cnuRequest.setUsername("Mert");
+				cnuRequest.setPassword("mert123");
+				cnuRequest.setTcno("21412322112");
+	
+				CreateUserRequest cnuRequest2 = new CreateUserRequest();
+				cnuRequest2.setUsername("Mert2");
+				cnuRequest2.setPassword("mert1234");
+				cnuRequest2.setTcno("23141232212");
+	
+				CreateUserRequest cnuRequest3 = new CreateUserRequest();
+				cnuRequest3.setUsername("Mert3");
+				cnuRequest3.setPassword("mert12345");
+				cnuRequest3.setTcno("23141232213");
+	
+				userController.createUser(cnuRequest);
+				userController.createUser(cnuRequest2);
+				userController.createUser(cnuRequest3);
+			} catch (Exception e) {
+				System.out.println("Warning at DataBase initialization: " + e.getMessage());
+			}
 		};
 	}
 }
